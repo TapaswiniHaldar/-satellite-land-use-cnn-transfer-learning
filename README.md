@@ -9,7 +9,6 @@ This project evaluates two distinct computer vision paradigms for multi-class re
 1. **Custom 4-Block CNN:** Trained end-to-end from scratch with Batch Normalization, ReLU activations, Max Pooling, and Global Average Pooling.
 2. **Transfer Learning (ResNet18):** Leverages ImageNet-pretrained convolutional feature extractors with frozen backbone weights, paired with Global Average Pooling and a custom linear classification head.
 
-> **Academic Integrity Note:** Developed as part of the **BITS Pilani WILP M.Tech (AIML) — Deep Neural Networks (AIMLCZG511)** coursework. Please keep forks or derivatives private during active grading windows.
 
 ## Dataset Summary
 
@@ -45,20 +44,4 @@ Both models are evaluated on the held-out test set across four macro-averaged cl
   * Pre-trained ImageNet filters enable ResNet18 to converge significantly faster within fewer epochs while training only the lightweight linear classification head.
   * Global Average Pooling prevents dense-layer parameter bottlenecks in both architectures while maintaining strong generalization on unseen satellite tiles.
 
-## Repository Structure
 
-```text
-satellite-land-use-cnn-transfer-learning/
-├── 2026CT05146_cnn_assignment.ipynb   # Complete executable Jupyter Notebook with EDA, models, plots & JSON summary
-└── README.md                          # Project documentation
-```
-
-## Quickstart & Execution
-
-1. **Open in Google Colab** (recommended with **T4 GPU** enabled via `Runtime → Change runtime type`) or a local Jupyter environment with PyTorch installed:
-
-   ```bash
-   pip install torch torchvision scikit-learn matplotlib seaborn pandas numpy pillow
-   ```
-
-2. **Run All Cells:** Execute `Runtime → Restart session and run all` (or `Kernel → Restart & Run All` in Jupyter) to download the EuroSAT dataset automatically, train both networks, generate comparative visualizations, and output the structured JSON results summary.
